@@ -63,7 +63,7 @@
 .eyebrow { display: flex; align-items: center; gap: 13px; margin: 0 0 24px; color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: 2.5px; }
 .eyebrow > span { width: 24px; height: 1px; background: var(--gold); }
 .title { margin: 0 0 26px -5px; line-height: 0; }
-.logo { width: 100%; height: auto; mix-blend-mode: screen; }
+.logo { width: 100%; height: auto; }
 .divider { display: flex; align-items: center; width: 82px; height: 12px; margin-bottom: 26px; }
 .divider::before, .divider::after { content: ""; height: 1px; background: #d9bd8a66; flex: 1; }
 .divider span { width: 6px; height: 6px; border: 1px solid var(--gold); transform: rotate(45deg); margin: 0 9px; }

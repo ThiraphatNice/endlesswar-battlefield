@@ -30,7 +30,7 @@ export function StartScreen() {
         <h1 id="game-title" className={styles.title}>
           <span className="sr-only">Endless War Battlefield</span>
           <Image
-            src="/images/brand/endless-war-logo.png"
+            src="/images/brand/endless-war-logo-transparent.png"
             alt=""
             width={2172}
             height={724}
