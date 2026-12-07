@@ -1,4 +1,5 @@
 import Image from "next/image";
+import gameLogo from "@/assets/brand/Endless War Battlefield-LogoWhiteBG.png";
 import { AuthControls } from "@/features/auth/components/auth-controls";
 import { StartButton } from "./start-button";
 import styles from "./start-screen.module.css";
@@ -30,10 +31,9 @@ export function StartScreen() {
         <h1 id="game-title" className={styles.title}>
           <span className="sr-only">Endless War Battlefield</span>
           <Image
-            src="/images/brand/endless-war-logo-transparent.png"
+            src={gameLogo}
             alt=""
-            width={2172}
-            height={724}
+            unoptimized
             priority
             sizes="(max-width: 760px) 90vw, 560px"
             className={styles.logo}

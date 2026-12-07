@@ -25,6 +25,7 @@ npm run dev
 Frontend/
   public/images/       # ภาพที่นำมาแสดงบนเว็บไซต์ แยกตามประเภท
   src/
+    assets/brand/      # โลโก้ PNG โปร่งใส ใช้ static import ให้ URL เปลี่ยนตามเนื้อหาไฟล์
     app/               # เส้นทางหน้าเว็บ, layout และ global styles
     features/          # แยกโค้ดตามฟีเจอร์ เช่น home, deck, battle
       home/components/ # หน้าเริ่มต้นและ styles ของหน้านี้
@@ -45,6 +46,8 @@ package-lock.json      # ล็อกเวอร์ชันแพ็กเก�
 เพิ่มงานใหม่ใน `features/<ชื่อฟีเจอร์>` และ `modules/<ชื่อโมดูล>` เก็บ component, styles และ logic ที่ใช้เฉพาะงานนั้นไว้ด้วยกัน สร้าง `src/components/ui` และย้าย component ไปไว้เมื่อมีการใช้ร่วมกันจริง ๆ ส่วน `app` ใช้สำหรับประกอบหน้าและกำหนดเส้นทาง
 
 รูปต้นฉบับอยู่ใน `Source` ส่วนรูปที่พร้อมใช้บนหน้าเว็บอยู่ใน `Frontend/public/images` อย่าใส่ข้อมูลลับใน `public` หรือส่งไฟล์ฝั่ง Backend ไปใช้ใน Client Component
+
+โลโก้เว็บใช้ `Frontend/src/assets/brand/Endless War Battlefield-LogoWhiteBG.png` เพียงไฟล์เดียว ซึ่งคัดลอกจากไฟล์ชื่อเดียวกันใน `Source/Logo` และส่ง PNG ต้นฉบับโดยไม่แปลงรูป เพื่อรักษาความโปร่งใส การเปลี่ยนโลโก้ต้อง deploy โค้ดล่าสุดด้วย ไม่ใช่ redeploy commit เก่าที่ยังอ้างอิงรูปพื้นดำ
 
 ## คำสั่งตรวจสอบและ build
 
