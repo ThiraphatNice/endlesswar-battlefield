@@ -211,7 +211,10 @@ export function AuthControls() {
           }}
         >
           <div className={styles.field}>
-            <label htmlFor={`${id}-username`}>Username</label>
+            <label htmlFor={`${id}-username`}>
+              {isSignin ? "Username" : "Username / Email"}
+              {isSignin ? <span className={styles.labelHint}> (4–20 letters)</span> : null}
+            </label>
             <input
               ref={usernameRef}
               id={`${id}-username`}
