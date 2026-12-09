@@ -1,4 +1,5 @@
 .authActions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.signedInLabel { max-width: 160px; overflow: hidden; color: #e6dfe9; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 
 .authButton {
   min-width: 104px;
@@ -110,21 +111,71 @@
 .input::placeholder { color: #a297ac; font-size: 14px; }
 .input:hover { border-color: #ab92ad99; }
 .input:focus { outline: 2px solid #d9bd8a99; outline-offset: 2px; border-color: var(--gold); }
+.input[data-validation="valid"] { border-color: #65c995; box-shadow: 0 0 0 1px #65c99535, inset 0 0 18px #65c9950b; }
+.input[data-validation="invalid"] { border-color: #e47778; box-shadow: 0 0 0 1px #e4777835, inset 0 0 18px #e477780b; }
+.input[data-validation="valid"]:focus { border-color: #65c995; outline-color: #65c99580; }
+.input[data-validation="invalid"]:focus { border-color: #e47778; outline-color: #e4777880; }
 .passwordField { position: relative; }
 .passwordField .input { padding-right: 69px; }
 .passwordToggle { position: absolute; right: 3px; top: 3px; min-width: 58px; min-height: 44px; padding: 6px 9px; border: 0; border-radius: 2px; background: transparent; color: var(--gold); font-size: 12px; font-weight: 650; cursor: pointer; }
 .passwordToggle:hover { background: #d9bd8a0d; color: #edd4a9; }
 .submitButton { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 54px; margin-top: 7px; padding: 12px 20px; border: 1px solid #e4cba2; border-radius: 3px; background: var(--gold); color: #211a1b; font-family: var(--font-body); font-size: 18px; font-weight: 800; letter-spacing: .2px; cursor: pointer; transition: background 160ms ease; }
-.submitButton:hover { background: #edd4a9; }
+.submitButton:hover:not(:disabled) { background: #edd4a9; }
 .submitButton:active { background: #c5a576; }
+.submitButton:disabled { cursor: wait; opacity: .72; }
 .diamond { width: 6px; height: 6px; border: 1px solid currentColor; transform: rotate(45deg); }
 .notice { margin: 15px 0 0; color: #bcb1c5; font-size: 11px; text-align: center; line-height: 1.8; }
 .status { min-height: 40px; margin: 10px 0 0; color: #decba9; font-size: 12px; line-height: 1.65; text-align: center; text-wrap: balance; }
+.status[data-error="true"] { color: #f0a6a0; }
+
+.resultDialog {
+  position: fixed;
+  width: min(360px, calc(100vw - 36px));
+  max-width: none;
+  margin: auto;
+  padding: 34px 30px 28px;
+  overflow: visible;
+  border: 1px solid #d9bd8a8c;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 0%, #47344c 0%, #211a29 42%, #100e15 100%);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  text-align: center;
+  box-shadow: 0 30px 110px #000b, inset 0 0 0 5px #d9bd8a08;
+}
+.resultDialog[open] { animation: resultReveal 460ms cubic-bezier(.16, 1, .3, 1) both; }
+.resultDialog[open][data-closing="true"] { animation: resultConceal 220ms cubic-bezier(.4, 0, 1, 1) both; }
+.resultDialog::backdrop { background: #08060bd9; backdrop-filter: blur(8px); animation: backdropReveal 240ms ease-out both; }
+.resultDialog[data-closing="true"]::backdrop { animation: backdropConceal 220ms ease-in both; }
+.resultOrnament { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 18px; border: 1px solid #d9bd8a88; border-radius: 50%; background: #d9bd8a12; box-shadow: 0 0 30px #d9bd8a1c; color: var(--gold); }
+.resultOrnament span { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid currentColor; transform: rotate(45deg); font-size: 16px; font-weight: 700; }
+.resultOrnament span b { display: block; transform: rotate(-45deg); font-weight: 700; }
+.resultDialog[data-result="error"] .resultOrnament { border-color: #e4777880; background: #e4777810; color: #f09491; box-shadow: 0 0 30px #e477781c; }
+.resultDialog[data-result="info"] .resultOrnament { border-color: #b6a0d880; background: #b6a0d811; color: #ceb9ef; box-shadow: 0 0 30px #b6a0d81c; }
+.resultDialog[data-result="info"] .resultEyebrow { color: #ceb9ef; }
+.resultEyebrow { margin: 0 0 9px; color: var(--gold); font-size: 8px; font-weight: 650; letter-spacing: 2px; }
+.resultTitle { margin: 0; font-size: 25px; font-weight: 750; line-height: 1.35; }
+.resultMessage { margin: 12px 0 24px; color: #c3b9cb; font-size: 13px; line-height: 1.7; text-wrap: balance; }
+.resultButton { min-width: 145px; min-height: 46px; padding: 10px 20px; border: 1px solid #e4cba2; border-radius: 3px; background: var(--gold); color: #211a1b; font-size: 14px; font-weight: 750; cursor: pointer; transition: background 160ms ease, transform 160ms ease; }
+.resultButton:hover { background: #edd4a9; transform: translateY(-1px); }
+.resultButton:active { background: #c5a576; transform: translateY(0); }
+.resultDialog button:focus-visible { outline: 2px solid #f0d7ac; outline-offset: 3px; }
+.signOutActions { display: flex; justify-content: center; gap: 12px; }
+.cancelButton, .confirmSignOutButton { min-width: 128px; min-height: 46px; padding: 10px 18px; border: 1px solid #d9bd8a80; border-radius: 3px; font-family: var(--font-body); font-size: 13px; font-weight: 700; cursor: pointer; transition: background 160ms ease, border-color 160ms ease, transform 160ms ease, opacity 160ms ease; }
+.cancelButton { background: #100e15; color: #e6dfe9; }
+.cancelButton:hover:not(:disabled) { border-color: var(--gold); background: #29222f; }
+.confirmSignOutButton { border-color: #d59a85; background: linear-gradient(135deg, #9d594e, #713b42); color: #fff4e8; box-shadow: inset 0 0 0 1px #f2c4a51a; }
+.confirmSignOutButton:hover:not(:disabled) { border-color: #f0b89e; background: linear-gradient(135deg, #b36b5a, #81444b); transform: translateY(-1px); }
+.cancelButton:active:not(:disabled), .confirmSignOutButton:active:not(:disabled) { transform: translateY(0); }
+.cancelButton:disabled, .confirmSignOutButton:disabled { cursor: wait; opacity: .62; }
+.signOutError { margin: -12px 0 18px; color: #f0a6a0; font-size: 12px; line-height: 1.6; text-wrap: balance; }
 
 @keyframes reveal { from { opacity: 0; transform: translateY(20px) scale(.96); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
 @keyframes conceal { from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } to { opacity: 0; transform: translateY(12px) scale(.97); filter: blur(2px); } }
 @keyframes backdropReveal { from { opacity: 0; } to { opacity: 1; } }
 @keyframes backdropConceal { from { opacity: 1; } to { opacity: 0; } }
+@keyframes resultReveal { from { opacity: 0; transform: translateY(18px) scale(.94); filter: blur(4px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+@keyframes resultConceal { from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } to { opacity: 0; transform: translateY(10px) scale(.97); filter: blur(2px); } }
 
 @media (max-width: 760px) {
   .authActions { gap: 8px; }
@@ -135,9 +186,12 @@
   .authActions { gap: 6px; }
   .dialog { padding: 40px 22px 20px; }
   .eyebrow { font-size: 7px; letter-spacing: 1.5px; }
+  .resultDialog { padding: 30px 20px 24px; }
+  .signOutActions { gap: 8px; }
+  .cancelButton, .confirmSignOutButton { min-width: 0; flex: 1; padding-inline: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dialog[open], .dialog[open][data-closing="true"], .dialog::backdrop, .dialog[data-closing="true"]::backdrop { animation: none; }
-  .authButton, .input, .submitButton, .modeIndicator, .modeSwitch button, .registrationField { transition: none; }
+  .dialog[open], .dialog[open][data-closing="true"], .dialog::backdrop, .dialog[data-closing="true"]::backdrop, .resultDialog[open], .resultDialog[open][data-closing="true"], .resultDialog::backdrop, .resultDialog[data-closing="true"]::backdrop { animation: none; }
+  .authButton, .input, .submitButton, .modeIndicator, .modeSwitch button, .registrationField, .resultButton, .cancelButton, .confirmSignOutButton { transition: none; }
 }
